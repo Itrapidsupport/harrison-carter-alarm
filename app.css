@@ -1,0 +1,65 @@
+/* Alarm acknowledgement additions (same tokens as the inspection app; form colours from the HCG form PDF) */
+:root { --form: #075782; --form-grey: #43535d; --form-line: #a9b9c2; --form-head: #eaf4f8; }
+.hc-logo { height: 46px; width: auto; display: block; }
+@media (min-width: 640px) { .hc-logo { height: 52px; } }
+.masthead, .masthead { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.masthead-inner { height: 72px; }
+.hc-mtitle { font-size: 1.5rem; color: var(--form); }
+.rail-title-sm { color: var(--form); font-size: 1.75rem; line-height: 1.15; }
+
+/* step header = the form's "0N / Title" */
+.sec-num { color: var(--form); font-weight: 700; font-size: 1rem; letter-spacing: .02em; }
+.sec-num .slash, .sec-inline .slash { opacity: .75; }
+.sec-inline { color: var(--form); }
+.step-title { color: var(--form); }
+.form-note { color: var(--form-grey); font-size: .9375rem; line-height: 1.5; }
+.form-small { color: var(--form-grey); font-size: .8125rem; }
+
+/* info grid, bordered like the form */
+.info-grid { border: 1px solid var(--form-line); display: grid; grid-template-columns: 1fr; }
+.info-grid .cell { padding: 12px 14px; border-bottom: 1px solid var(--form-line); }
+.info-grid .cell:last-child { border-bottom: 0; }
+.info-grid .field-label { font-weight: 400; font-size: .875rem; color: #000; margin-bottom: 6px; }
+@media (min-width: 640px) {
+  .info-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); }
+  .info-grid .cell:nth-child(odd) { border-right: 1px solid var(--form-line); }
+  .info-grid .cell:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
+/* alarm cards */
+.alarm { border: 1px solid var(--form-line); border-radius: var(--radius); background: #fff; }
+.alarm + .alarm { margin-top: 14px; }
+.alarm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 14px; background: var(--form-head); border-bottom: 1px solid var(--form-line); }
+.alarm-head h3 { font-size: .9375rem; font-weight: 700; color: #000; letter-spacing: 0; }
+.alarm-body { padding: 14px; display: grid; gap: 16px; }
+.alarm-body .group-label { margin-bottom: 8px; font-size: .75rem; }
+.alarm .chip { min-height: 44px; padding: 0 14px; }
+.chip small { color: inherit; opacity: .8; font-size: .8125rem; }
+.btn-sm { min-height: 44px; padding: 0 12px; font-size: .9375rem; }
+.add-row { margin-top: 16px; }
+.alarm-count { margin-top: 10px; }
+
+/* acknowledgement text */
+.ack p { font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.ack p + p { margin-top: 14px; }
+.ack { border-left: 3px solid var(--form); padding: 4px 0 4px 18px; }
+
+/* signatures */
+.sig-card { border-top: 1px solid var(--form-line); padding-top: 18px; }
+.sig-card + .sig-card { margin-top: 28px; }
+.sig-card .field-label { color: #000; }
+.sig-card .sig-frame { height: 160px; }
+.sig-date { margin-top: 12px; max-width: 240px; }
+.sig-opt { color: var(--muted); font-weight: 400; font-size: .875rem; }
+
+/* review */
+.pdf-frame { width: 100%; aspect-ratio: 612 / 792; border: 1px solid var(--rule2); border-radius: var(--radius); background: var(--tint); display: block; }
+.pdf-img { width: 100%; height: auto; border: 1px solid var(--rule2); border-radius: var(--radius); display: block; }
+.review-actions { display: grid; gap: 10px; margin-top: 20px; }
+@media (min-width: 640px) { .review-actions { grid-template-columns: 1fr 1fr; } }
+.status { margin-top: 16px; font-size: .9375rem; }
+.status.ok { color: #0a6b2d; }
+.status.err { color: var(--alert); }
+.done-ref { font-variant-numeric: tabular-nums; }
+.is-hidden { display: none !important; }
+[hidden] { display: none !important; }
