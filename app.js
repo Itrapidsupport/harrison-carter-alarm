@@ -1,6 +1,6 @@
 /* Harrison Carter Group - Smoke & Carbon Monoxide Alarm Inspection and Tenant Acknowledgement.
    Static app (GitHub Pages). Everything stays on this device (localStorage) until the signed PDF is emailed.
-   The PDF reproduces Michelle's HCG_Alarm_Acknowledgement.pdf page: same geometry, fonts (Helvetica), colours and wording.
+   The PDF reproduces the HCG_Alarm_Acknowledgement.pdf page: same geometry, fonts (Helvetica), colours and wording.
    Email = the same ITRS relay route the inspection app uses (/pm-inspection). The relay mails a fixed ITRS address only:
    nothing in this app can choose a recipient. */
 (function () {
