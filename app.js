@@ -1,8 +1,8 @@
 /* Harrison Carter Group - Smoke & Carbon Monoxide Alarm Inspection and Tenant Acknowledgement.
    Static app (GitHub Pages). Everything stays on this device (localStorage) until the signed PDF is emailed.
    The PDF reproduces the HCG_Alarm_Acknowledgement.pdf page: same geometry, fonts (Helvetica), colours and wording.
-   Email = the same ITRS relay route the inspection app uses (/pm-inspection). The relay mails a fixed ITRS address only:
-   nothing in this app can choose a recipient. */
+   Email = the same ITRS relay route the inspection app uses (/pm-inspection). The relay keeps the recipient list for the client key
+   (Harrison Carter: To the company, Cc ITRS): nothing in this app can choose a recipient. */
 (function () {
   "use strict";
   var RELAY = "https://itrs-form-relay.onrender.com/pm-inspection";
@@ -547,7 +547,7 @@
       f.set("id", S.id); f.set("tenant", SLUG); f.set("company", COMPANY);
       f.set("address", (S.d.address + (S.d.unit ? ", Unit " + S.d.unit : "")).slice(0, 160));
       f.set("date", fmtDate(S.d.date)); f.set("inspector", S.d.inspector || ""); f.set("photos", "0");
-      f.set("filename", name); f.set("kind", "Smoke and CO alarm acknowledgement"); f.set("report_type", "alarm-ack");
+      f.set("filename", name); f.set("kind", "Smoke and CO alarm acknowledgement"); f.set("report_type", "alarm-ack"); f.set("client", "harrison-carter");
       f.set("pdf", new Blob([pdfBlob], { type: "application/pdf" }), name);
       var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 90000);
       return fetch(RELAY, { method: "POST", body: f, signal: ctl.signal, cache: "no-store" }).then(function (res) {
